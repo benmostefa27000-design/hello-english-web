@@ -619,6 +619,131 @@ const DIALOGUES = [
     ]},
     { who: 'pip', en: 'Cool! Good idea!', fr: 'Super ! Bonne idée !' },
   ]},
+  { id: 'bugs', title: 'Look at the grass!', fr: "Regarde dans l'herbe !", icon: '🐞', theme: 'bugs', lines: [
+    { who: 'pip', en: 'Look at the grass! What can you see?', fr: "Regarde l'herbe ! Qu'est-ce que tu vois ?" },
+    { who: 'kid', choices: [
+      { en: 'I can see a snail.', fr: 'Je vois un escargot.', e: '🐌' },
+      { en: 'I can see an ant.', fr: 'Je vois une fourmi.', e: '🐜' },
+      { en: 'I can see a ladybird.', fr: 'Je vois une coccinelle.', e: '🐞' },
+    ]},
+    { who: 'pip', en: 'Wow! It is so small!', fr: 'Waouh ! Elle est si petite !' },
+    { who: 'kid', en: 'Hello, little friend!', fr: 'Bonjour, petit{e} ami{e} !' },
+    { who: 'pip', en: 'Shh! Be quiet. Bye bye, bug!', fr: 'Chut ! Doucement. Au revoir, petite bête !' },
+  ]},
+  { id: 'getdressed', title: 'Getting dressed', fr: "On s'habille", icon: '🧥', theme: 'clothes', lines: [
+    { who: 'bloop', en: "It's cold today! What do you wear?", fr: "Il fait froid aujourd'hui ! Qu'est-ce que tu mets ?" },
+    { who: 'kid', choices: [
+      { en: 'I wear a coat.', fr: 'Je mets un manteau.', e: '🧥' },
+      { en: 'I wear a hat.', fr: 'Je mets un bonnet.', e: '🧢' },
+      { en: 'I wear a scarf.', fr: 'Je mets une écharpe.', e: '🧣' },
+    ]},
+    { who: 'bloop', en: 'Good idea! Now we are warm.', fr: "Bonne idée ! Maintenant on a chaud." },
+    { who: 'kid', en: "Let's go outside!", fr: 'On va dehors !' },
+  ]},
+  { id: 'washhands', title: 'Wash your hands', fr: 'Lave-toi les mains', icon: '🧼', theme: 'body', lines: [
+    { who: 'pip', en: 'Dinner time! Wash your hands, please.', fr: "C'est l'heure de manger ! Lave-toi les mains, s'il te plaît." },
+    { who: 'kid', en: 'OK! I wash my hands.', fr: "D'accord ! Je me lave les mains." },
+    { who: 'pip', en: 'Now touch your nose!', fr: 'Maintenant touche ton nez !' },
+    { who: 'kid', en: 'Ha ha! My nose!', fr: 'Ha ha ! Mon nez !' },
+    { who: 'pip', en: 'Clap your hands! Yay!', fr: 'Tape des mains ! Youpi !' },
+  ]},
+  { id: 'atzoo', title: 'At the zoo', fr: 'Au zoo', icon: '🦁', theme: 'zoo', lines: [
+    { who: 'bloop', en: 'Welcome to the zoo! Look over there!', fr: 'Bienvenue au zoo ! Regarde là-bas !' },
+    { who: 'kid', en: 'Wow! What is it?', fr: "Waouh ! Qu'est-ce que c'est ?" },
+    { who: 'bloop', en: "It's a big animal. Can you guess?", fr: 'C’est un grand animal. Tu devines ?' },
+    { who: 'kid', choices: [
+      { en: "It's an elephant!", fr: "C'est un éléphant !", e: '🐘' },
+      { en: "It's a lion!", fr: "C'est un lion !", e: '🦁' },
+      { en: "It's a giraffe!", fr: "C'est une girafe !", e: '🦒' },
+    ]},
+    { who: 'bloop', en: 'Yes! It is so big!', fr: 'Oui ! Il est si grand !' },
+  ]},
+  { id: 'undersea', title: 'Under the sea', fr: 'Sous la mer', icon: '🐠', theme: 'sea', lines: [
+    { who: 'pip', en: "Let's swim under the sea!", fr: 'On nage sous la mer !' },
+    { who: 'kid', en: 'I can see a fish!', fr: 'Je vois un poisson !' },
+    { who: 'pip', en: 'What colour is the fish?', fr: 'De quelle couleur est le poisson ?' },
+    { who: 'kid', choices: [
+      { en: "It's orange.", fr: "Il est orange.", e: '🟠' },
+      { en: "It's blue.", fr: 'Il est bleu.', e: '🔵' },
+      { en: "It's yellow.", fr: 'Il est jaune.', e: '🟡' },
+    ]},
+    { who: 'pip', en: 'Pretty! Bubble, bubble!', fr: 'Joli ! Glou, glou !' },
+  ]},
+  { id: 'gotoschool', title: 'Going to school', fr: "Aller à l'école", icon: '🚌', theme: 'transport', lines: [
+    { who: 'bloop', en: 'How do you go to school?', fr: "Comment vas-tu à l'école ?" },
+    { who: 'kid', choices: [
+      { en: 'By bus!', fr: 'En bus !', e: '🚌' },
+      { en: 'By car!', fr: 'En voiture !', e: '🚗' },
+      { en: 'By bike!', fr: 'À vélo !', e: '🚲' },
+      { en: 'I walk!', fr: 'À pied !', e: '🚶' },
+    ]},
+    { who: 'bloop', en: 'Great! Have a nice day at school!', fr: "Super ! Bonne journée à l'école !" },
+    { who: 'kid', en: 'Thank you! Bye!', fr: 'Merci ! Au revoir !' },
+  ]},
+  { id: 'findshape', title: 'Find the shapes', fr: 'Trouve les formes', icon: '🔺', theme: 'shapes', lines: [
+    { who: 'pip', en: "Let's find shapes! What is this?", fr: 'On cherche des formes ! Qu’est-ce que c’est ?' },
+    { who: 'kid', choices: [
+      { en: "It's a circle.", fr: "C'est un rond.", e: '⚪' },
+      { en: "It's a square.", fr: "C'est un carré.", e: '🟦' },
+      { en: "It's a triangle.", fr: "C'est un triangle.", e: '🔺' },
+    ]},
+    { who: 'pip', en: 'Yes! Can you find a star?', fr: 'Oui ! Tu trouves une étoile ?' },
+    { who: 'kid', en: 'Look, a star!', fr: 'Regarde, une étoile !' },
+    { who: 'pip', en: 'Well done! Good job!', fr: 'Bravo ! Super travail !' },
+  ]},
+  { id: 'inthepark', title: 'In the park', fr: 'Au parc', icon: '🌳', theme: 'nature', lines: [
+    { who: 'bloop', en: 'What a nice day in the park!', fr: 'Quelle belle journée au parc !' },
+    { who: 'kid', en: 'Look! A big tree!', fr: 'Regarde ! Un grand arbre !' },
+    { who: 'bloop', en: 'What can you hear?', fr: "Qu'est-ce que tu entends ?" },
+    { who: 'kid', choices: [
+      { en: 'A bird!', fr: 'Un oiseau !', e: '🐦' },
+      { en: 'The wind!', fr: 'Le vent !', e: '🍃' },
+      { en: 'A dog!', fr: 'Un chien !', e: '🐶' },
+    ]},
+    { who: 'bloop', en: 'Nature is beautiful!', fr: 'La nature est belle !' },
+  ]},
+  { id: 'ilike', title: 'What do you like?', fr: "Ce que tu aimes", icon: '😋', theme: 'food', lines: [
+    { who: 'pip', en: 'What do you like to eat?', fr: "Qu'est-ce que tu aimes manger ?" },
+    { who: 'kid', choices: [
+      { en: 'I like pizza!', fr: "J'aime la pizza !", e: '🍕' },
+      { en: 'I like apples!', fr: "J'aime les pommes !", e: '🍎' },
+      { en: 'I like cake!', fr: "J'aime le gâteau !", e: '🍰' },
+    ]},
+    { who: 'pip', en: 'Yummy! I like it too!', fr: "Miam ! Moi aussi j'aime ça !" },
+    { who: 'kid', en: 'What about you, Pip?', fr: 'Et toi, Pip ?' },
+    { who: 'pip', en: 'I like... everything!', fr: "Moi j'aime... tout !" },
+  ]},
+  { id: 'classroom', title: 'In the classroom', fr: 'En classe', icon: '🏫', theme: 'toys', lines: [
+    { who: 'bloop', en: 'Good morning! Sit down, please.', fr: "Bonjour ! Assieds-toi, s'il te plaît." },
+    { who: 'kid', en: 'Good morning, Bloop!', fr: 'Bonjour, Bloop !' },
+    { who: 'bloop', en: 'Open your book, please.', fr: "Ouvre ton livre, s'il te plaît." },
+    { who: 'kid', en: "OK! I'm ready!", fr: 'D’accord ! Je suis prêt{e} !' },
+    { who: 'bloop', en: "Let's learn English! Yay!", fr: "On apprend l'anglais ! Youpi !" },
+  ]},
+  { id: 'myfamily', title: 'My family', fr: 'Ma famille', icon: '👨‍👩‍👧', theme: 'family', lines: [
+    { who: 'pip', en: 'Who is in your family?', fr: 'Qui est dans ta famille ?' },
+    { who: 'kid', choices: [
+      { en: 'My mummy and daddy.', fr: 'Ma maman et mon papa.', e: '👩' },
+      { en: 'My brother.', fr: 'Mon frère.', e: '👦' },
+      { en: 'My sister.', fr: 'Ma sœur.', e: '👧' },
+    ]},
+    { who: 'pip', en: "That's lovely! I love my family too.", fr: "C'est adorable ! Moi aussi j'aime ma famille." },
+    { who: 'kid', en: 'I love them so much!', fr: 'Je les aime très fort !' },
+  ]},
+  { id: 'dontcry', title: "Don't cry, Pip", fr: 'Ne pleure pas, Pip', icon: '🤗', theme: 'feelings', lines: [
+    { who: 'pip', en: 'Boo hoo... I am sad.', fr: 'Bouhou... Je suis triste.' },
+    { who: 'kid', en: "Don't cry, Pip. Are you OK?", fr: 'Ne pleure pas, Pip. Ça va ?' },
+    { who: 'pip', en: 'I lost my ball.', fr: "J'ai perdu mon ballon." },
+    { who: 'kid', en: 'Here, play with me!', fr: 'Tiens, joue avec moi !' },
+    { who: 'pip', en: 'Thank you! Now I am happy!', fr: 'Merci ! Maintenant je suis content !' },
+  ]},
+  { id: 'helpme', title: 'Can you help me?', fr: 'Tu peux m’aider ?', icon: '🙋', theme: 'hello', lines: [
+    { who: 'bloop', en: 'Excuse me, can you help me?', fr: "Excuse-moi, tu peux m'aider ?" },
+    { who: 'kid', en: 'Yes! What do you need?', fr: 'Oui ! Tu as besoin de quoi ?' },
+    { who: 'bloop', en: "I can't open the door.", fr: "Je n'arrive pas à ouvrir la porte." },
+    { who: 'kid', en: 'No problem! Here you go!', fr: 'Pas de souci ! Voilà !' },
+    { who: 'bloop', en: "Thank you! That's very kind!", fr: "Merci ! C'est très gentil !" },
+  ]},
 ];
 
 /* ---------- Bouge avec Bloop ---------- */
