@@ -3,11 +3,11 @@
 'use strict';
 
 const Guided = {
-  META: { lesson: ['🎯', 'Leçon'], review: ['☀️', 'Révision'], challenge: ['⭐', 'Défi'], fun: ['🎵', 'Cadeau'] },
+  META: { lesson: ['🎯', 'Leçon'], review: ['☀️', 'Révision'], talk: ['💬', 'On parle'], challenge: ['⭐', 'Défi'], fun: ['🎵', 'Cadeau'] },
   on: () => !!Store.settings().guided,
   kinds() {
     const n = Store.settings().guidedN || 4;
-    return n <= 3 ? ['lesson', 'review', 'fun'] : n === 4 ? ['lesson', 'review', 'lesson', 'fun'] : ['lesson', 'review', 'lesson', 'challenge', 'fun'];
+    return n <= 3 ? ['lesson', 'talk', 'fun'] : n === 4 ? ['lesson', 'review', 'talk', 'fun'] : ['lesson', 'review', 'talk', 'challenge', 'fun'];
   },
   index: () => Store.guided().i,
   finished() { return this.index() >= this.kinds().length; },
@@ -20,6 +20,10 @@ const Guided = {
     this.active = true;
     const go = replace ? Nav.replace : Nav.go;
     const day = Math.floor(Date.now() / 864e5);
+    if (kind === 'talk') {
+      const d = DIALOGUES.find(x => !Store.done('dialogues', x.id)) || DIALOGUES[day % DIALOGUES.length];
+      return go('dialogue', { id: d.id });
+    }
     if (kind === 'fun') {
       if (day % 2 === 0 && SONGS.length) return go('song', { id: SONGS[day % SONGS.length].id });
       const s = STORIES.find(x => !Store.done('stories', x.id)) || STORIES[day % STORIES.length];
