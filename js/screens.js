@@ -346,16 +346,20 @@ Screens.dialogue = ({ id, lessonId }, ctx) => {
         choice = L.v || '';
       }
       const en = fill(L.en, p), frT = fill(L.fr, p);
-      const b = add('right ghosty', en, frT);
-      // modèle : on écoute la phrase, puis l'enfant la dit
-      actions.replaceChildren(h('p', { class: 'muted' }, 'Écoute…'));
+      const b = add('right say-now', en, frT);
+      // 1) on écoute le modèle
+      actions.replaceChildren(h('p', { class: 'muted center' }, '👂 Écoute bien…'));
       await Voice.say(en);
       if (!ctx.alive) return;
+      // 2) à toi de répéter — consigne nette + phrase bien en évidence
       const act = micOK ? h('button', { class: 'mic-big' }, '🎤') : h('button', { class: 'btn big go' }, "Je l'ai dit ! 🗣️");
       const skip = h('button', { class: 'btn ghost small' }, 'Passer ➜');
-      actions.replaceChildren(h('p', { class: 'muted' }, micOK ? 'À toi ! Appuie et dis la phrase.' : 'À toi ! Dis la phrase à voix haute.'),
-        h('div', { class: 'row center gap' }, h('button', { class: 'round big', onclick: () => Voice.say(en) }, '🔊'), act), skip);
-      if (Store.settings().frInstr) Voice.say('À toi !', 'fr');
+      actions.replaceChildren(
+        h('p', { class: 'say-label' }, '🔁 À toi ! Répète :'),
+        h('button', { class: 'say-phrase', onclick: () => Voice.say(en) }, h('b', null, en), Store.settings().frInstr ? h('small', null, frT) : null, h('span', { class: 'say-replay' }, '🔊 réécouter')),
+        h('p', { class: 'muted center' }, micOK ? 'Appuie sur le micro 🎤 et dis la phrase' : 'Dis la phrase à voix haute'),
+        h('div', { class: 'row center gap' }, act), skip);
+      if (Store.settings().frInstr) Voice.say('Répète !', 'fr');
       let tries = 0;
       await new Promise(res => {
         skip.onclick = res;
@@ -370,7 +374,7 @@ Screens.dialogue = ({ id, lessonId }, ctx) => {
           await Voice.say(r.heard.length ? 'Almost! Listen: ' + en : 'Say it louder!');
         };
       });
-      b.classList.remove('ghosty'); actions.replaceChildren();
+      b.classList.remove('say-now'); actions.replaceChildren();
       await sleep(300);
     }
     if (!ctx.alive) return;

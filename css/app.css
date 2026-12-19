@@ -521,3 +521,12 @@ h3{font-size:20px;color:var(--ink)}
 
 /* Découverte : prononciation juste */
 .card.discover.said { outline: 5px solid #4CD07D; box-shadow: 0 0 0 10px rgba(76,208,125,.25); transition: outline .2s, box-shadow .2s; }
+
+/* Dialogue : phrase à répéter bien mise en évidence (clarté enfant) */
+.bubble-msg.say-now{outline:3px solid #FFC93C;box-shadow:0 0 0 4px #FFF3CF;animation:sayPulse 1.2s ease-in-out infinite}
+@keyframes sayPulse{0%,100%{box-shadow:0 0 0 4px #FFF3CF}50%{box-shadow:0 0 0 7px #FFE59A}}
+.say-label{font-weight:800;color:#E8731F;text-align:center;font-size:1.05rem;margin:0 0 6px}
+.say-phrase{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;border:none;cursor:pointer;background:#FFF4E0;border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 #F0D9A8;font-family:inherit}
+.say-phrase b{font-size:1.5rem;line-height:1.15;color:#2B2340}
+.say-phrase small{color:#8A7CA8;font-size:.95rem}
+.say-replay{font-size:.9rem;color:#C77B16;font-weight:700;margin-top:2px}
