@@ -40,7 +40,7 @@ Screens.home = (_, ctx) => {
   const m = mascot('bloop', 'hero');
   const nl = nextLesson();
   const review = Object.keys(ITEM).some(k => Store.level(k) > 0) ? dailyReview() : null;
-  const tile = (icon, fr, en, go, color) => h('button', { class: 'tile', style: { background: color }, onclick: go }, h('span', { class: 'ti' }, icon), h('b', null, fr), h('small', null, en));
+  const tile = (ic, fr, en, go, color) => h('button', { class: 'tile', style: { background: color }, onclick: go }, h('span', { class: 'ti' }, ic), h('b', null, fr), h('small', null, en));
   const favs = Store.favs();
   const G = Guided.on(), gDone = G && Guided.finished();
   const favEl = favs.length ? h('div', { class: 'section' }, h('h3', null, '❤️ Mes favoris'), h('div', { class: 'hscroll' }, favs.map(favCard).filter(Boolean))) : null;
@@ -48,7 +48,7 @@ Screens.home = (_, ctx) => {
     h('div', { class: 'home-top' },
       h('button', { class: 'me', onclick: () => Nav.go('who') }, h('span', { class: 'av' }, p.avatar), h('b', null, p.name)),
       h('div', { class: 'chips' }, h('span', { class: 'chip' }, '🔥 ', String(Store.streak())), h('span', { class: 'chip' }, '⭐ ', String(Store.totalStars())),
-        h('button', { class: 'chip lock', onclick: () => parentGate(() => Nav.go('parent', {})) }, '🔒'))),
+        h('button', { class: 'chip lock', 'aria-label': 'Espace parents', onclick: () => parentGate(() => Nav.go('parent', {})) }, '🔒'))),
     h('div', { class: 'hero' }, m, h('div', { class: 'hero-side' }, h('div', { class: 'speech' }, `Hello ${p.name}!`),
       !G || gDone ? h('button', { class: 'chip dress', onclick: () => Nav.go('wardrobe') }, '👕 Habille Bloop') : null)),
     goalBar(),
@@ -59,17 +59,14 @@ Screens.home = (_, ctx) => {
       tile('👕', 'Habille Bloop', 'Dress up', () => Nav.go('wardrobe'), '#FCE1FF')) : null,
     ...(G ? [] : [
     !Store.placed() && Object.keys(ITEM).every(k => Store.level(k) === 0) ? h('button', { class: 'continue placement', onclick: () => Nav.go('placement') },
-      h('span', { class: 'ci' }, '🎯'), h('div', null, h('small', null, '2 minutes'), h('b', null, 'Quel est mon niveau ?')), h('span', { class: 'play' }, '▶')) : null,
+      h('span', { class: 'ci' }, '🎯'), h('div', null, h('small', null, '2 minutes'), h('b', null, 'Quel est mon niveau\u00a0?')), h('span', { class: 'play' }, '▶')) : null,
     nl ? h('button', { class: 'continue', onclick: () => openLesson(nl) },
       h('span', { class: 'ci' }, THEMES.find(t => t.id === nl.theme).icon),
       h('div', null, h('small', null, 'Continuer'), h('b', null, THEMES.find(t => t.id === nl.theme).fr + ' · ' + nl.name)), h('span', { class: 'play' }, '▶')) : null,
-    review ? h('button', { class: 'continue alt', onclick: () => Nav.go('session', review) },
-      h('span', { class: 'ci' }, '☀️'), h('div', null, h('small', null, Store.dueCount() ? `${Store.dueCount()} mots à revoir` : '5 minutes'), h('b', null, 'Révision du jour' + (Store.stars(review.id) ? ' ✔' : ''))), h('span', { class: 'play' }, '▶')) : null,
-    (() => { const ch = dailyChallenge(); return h('button', { class: 'continue challenge', onclick: () => Nav.go('session', ch) },
-      h('span', { class: 'ci' }, ch.icon), h('div', null, h('small', null, 'Nouveau chaque jour'), h('b', null, ch.name + (Store.stars(ch.id) ? ' ✔' : ''))), h('span', { class: 'play' }, '▶')); })(),
     h('button', { class: 'continue talk', onclick: () => Nav.go('dialogues') },
       h('span', { class: 'ci' }, '💬'), h('div', null, h('small', null, 'Parle en anglais avec Bloop'), h('b', null, 'Parler ensemble')), h('span', { class: 'play' }, '▶')),
     h('div', { class: 'tiles' },
+      h('button', { class: 'tile real', onclick: () => Nav.go('world') }, h('img', { src: 'world/th_safari.webp', class: 'rb', alt: '' }), h('img', { src: 'world/elephant.webp', class: 'r1', alt: '' }), h('img', { src: 'world/lion.webp', class: 'r2', alt: '' }), h('b', null, 'Les vrais animaux')),
       tile('🗺️', 'Parcours', 'Lessons', () => Nav.go('map'), '#FFE7A8'),
       tile('🎮', 'Jeux', 'Games', () => Nav.go('games'), '#CDEBFF'),
       tile('📖', 'Histoires', 'Stories', () => Nav.go('stories'), '#FFD3E0'),
@@ -77,6 +74,10 @@ Screens.home = (_, ctx) => {
       tile('🎵', 'Chansons', 'Songs', () => Nav.go('songs'), '#FFE0C2'),
       tile('💃', 'Bouge !', 'Move', () => Nav.go('session', { id: 'free-move', free: true, steps: [{ type: 'move', n: 8 }] }), '#FCE1FF'),
       tile('🏅', 'Autocollants', 'Stickers', () => Nav.go('album'), '#FFF1C9')),
+    review ? h('button', { class: 'continue alt', onclick: () => Nav.go('session', review) },
+      h('span', { class: 'ci' }, '☀️'), h('div', null, h('small', null, Store.dueCount() ? `${Store.dueCount()} mots à revoir` : '5 minutes'), h('b', null, 'Révision du jour' + (Store.stars(review.id) ? ' ✔' : ''))), h('span', { class: 'play' }, '▶')) : null,
+    (() => { const ch = dailyChallenge(); return h('button', { class: 'continue challenge', onclick: () => Nav.go('session', ch) },
+      h('span', { class: 'ci' }, ch.icon), h('div', null, h('small', null, 'Nouveau chaque jour'), h('b', null, ch.name + (Store.stars(ch.id) ? ' ✔' : ''))), h('span', { class: 'play' }, '▶')); })(),
     favEl]));
   if (!greeted) { greeted = true; setTimeout(() => ctx.alive && mascotSay(m, Voice.say(`Hello ${p.name}!`)), 500); }
   m.addEventListener('click', () => { cheer(m); mascotSay(m, Voice.say(pick(['Hello!', "Let's play!", 'I love English!', `Hi ${p.name}!`]))); });
@@ -307,7 +308,10 @@ Screens.story = ({ id, lessonId }, ctx) => {
 
 /* ---------------- Dialogues ---------------- */
 Screens.dialogues = () => h('div', { class: 'screen dialogues' }, topBar('Parler avec Bloop'),
-  h('p', { class: 'muted center' }, 'Bloop et Pip te parlent. À toi de répondre !'),
+  h('h3', { class: 'sec' }, '🎧 J’écoute'),
+  h('div', { class: 'cards' }, TALKS.map(d => h('div', { class: 'scard', onclick: () => Nav.go('talk', { id: d.id }) },
+    h('span', { class: 'cover' }, d.icon), h('b', null, d.title), h('small', null, d.fr), Store.done('dialogues', 'talk-' + d.id) ? h('span', { class: 'check' }, '✔') : null))),
+  h('h3', { class: 'sec' }, '🎤 Je réponds'),
   h('div', { class: 'cards' }, DIALOGUES.map(d => h('div', { class: 'scard', onclick: () => Nav.go('dialogue', { id: d.id }) },
     favBtn('dlg:' + d.id), h('span', { class: 'cover' }, d.icon), h('b', null, d.title), h('small', null, d.fr), Store.done('dialogues', d.id) ? h('span', { class: 'check' }, '✔') : null))));
 

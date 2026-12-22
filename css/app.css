@@ -530,3 +530,45 @@ h3{font-size:20px;color:var(--ink)}
 .say-phrase b{font-size:1.5rem;line-height:1.15;color:#2B2340}
 .say-phrase small{color:#8A7CA8;font-size:.95rem}
 .say-replay{font-size:.9rem;color:#C77B16;font-weight:700;margin-top:2px}
+/* ===== Images 3D (emoji/*.webp) et accueil épuré ===== */
+.e3d{width:1.18em;height:1.18em;vertical-align:-.24em;display:inline-block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.vis .e3d,.ti .e3d,.ci .e3d,.ii .e3d,.av .e3d{vertical-align:middle}
+.tile .ti{font-size:74px;transform:none!important;filter:drop-shadow(0 7px 5px rgba(43,34,87,.25))}
+.tile:active .ti{transform:scale(1.1)!important}
+.home .tiles>.tile{min-height:146px}
+.home .tile small{display:none}
+.home .tiles{margin-bottom:14px}
+.tile b{text-align:center;line-height:1.12}
+.wcard .vis{line-height:1.25}
+
+/* conversations à écouter */
+.sec{margin:14px 2px 8px;font-size:21px}
+.tk{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.tk-stage{border-radius:30px;border:5px solid #fff;box-shadow:var(--lip);padding:14px 14px 10px}
+.tk-pic{height:190px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:128px;line-height:1}
+.tk-pic span:nth-last-child(2),.tk-pic span:nth-last-child(2)~span{font-size:104px}
+.tk-pic .e3d{filter:drop-shadow(0 12px 10px rgba(43,34,87,.25))}
+.tk-cast{display:flex;justify-content:space-between}
+.tk-face{display:flex;flex-direction:column;align-items:center;opacity:.55;transition:.2s;transform-origin:bottom center}
+.tk-av{font-size:62px;line-height:1.1}
+.tk-face.talking{opacity:1;transform:scale(1.15)}
+.tk-face.talking .tk-av{animation:tkbob .38s ease-in-out infinite alternate}
+@keyframes tkbob{to{transform:translateY(-7px) rotate(3deg)}}
+.tk-box{background:#fff;border-radius:26px;padding:14px 16px;box-shadow:var(--shadow);text-align:center;min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.tk-en{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;font-size:27px;font-weight:900;line-height:1.25}
+.tk-en span{padding:0 5px;border-radius:10px;transition:background .12s}
+.tk-en span.lit{background:var(--yellow)}
+.tk-fr{align-self:center;color:var(--muted);font-size:16px;font-weight:700;min-height:44px;padding:6px 12px;background:#F3EEF8;border-radius:16px}
+.talk .round.sel{outline:5px solid var(--yellow)}
+.tk-q{text-align:center;font-weight:800;color:var(--muted)}
+.wcard .vis{display:grid;place-items:center;line-height:1}
+.wcard .vis .e3d{display:block;width:60px;height:60px}
+.talk .choices{margin-top:8vh}
+.tile.real{grid-column:1/-1;min-height:178px;overflow:hidden;padding:0;background:#c8b27a!important;justify-content:flex-end}
+.tile.real img{position:absolute}.tile.real .rb{inset:0;width:100%;height:100%;object-fit:cover}.tile.real .r1{right:3%;bottom:16px;height:86%}.tile.real .r2{left:3%;bottom:18px;height:56%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.4))}
+.tile.real b{position:relative;width:100%;padding:30px 0 12px;color:#fff;font-size:23px;background:linear-gradient(transparent,rgba(12,16,40,.8))}
+/* Colorie : les trois formes tiennent toujours dans l'écran */
+.stage .board{width:100%;max-width:440px;box-sizing:border-box;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stage .board .sh{width:100%;min-width:0;height:auto;aspect-ratio:1}
+.stage .board .sh svg{width:100%;height:100%}
+.home .tiles>.tile:last-child:nth-child(even){grid-column:1/-1}

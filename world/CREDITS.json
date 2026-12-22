@@ -1,0 +1,95 @@
+{
+ "animaux": [
+  {
+   "animal": "cow",
+   "photo": "https://www.inaturalist.org/observations/88804793",
+   "licence": "CC0"
+  },
+  {
+   "animal": "horse",
+   "photo": "https://www.inaturalist.org/observations/321977034",
+   "licence": "CC0"
+  },
+  {
+   "animal": "sheep",
+   "photo": "https://www.inaturalist.org/observations/326848599",
+   "licence": "CC0"
+  },
+  {
+   "animal": "pig",
+   "photo": "https://www.inaturalist.org/observations/89973473",
+   "licence": "CC0"
+  },
+  {
+   "animal": "dog",
+   "photo": "https://www.inaturalist.org/observations/66500558",
+   "licence": "CC0"
+  },
+  {
+   "animal": "duck",
+   "photo": "https://www.inaturalist.org/observations/19055924",
+   "licence": "CC0"
+  },
+  {
+   "animal": "chicken",
+   "photo": "https://www.inaturalist.org/observations/250753665",
+   "licence": "CC0"
+  },
+  {
+   "animal": "cat",
+   "photo": "https://www.inaturalist.org/observations/129310622",
+   "licence": "CC0"
+  },
+  {
+   "animal": "rabbit",
+   "photo": "https://www.inaturalist.org/observations/147698249",
+   "licence": "CC0"
+  },
+  {
+   "animal": "lion",
+   "photo": "https://www.inaturalist.org/observations/198711926",
+   "licence": "CC0"
+  },
+  {
+   "animal": "elephant",
+   "photo": "https://www.inaturalist.org/observations/117326566",
+   "licence": "CC0"
+  },
+  {
+   "animal": "giraffe",
+   "photo": "https://www.inaturalist.org/observations/242112093",
+   "licence": "CC0"
+  },
+  {
+   "animal": "zebra",
+   "photo": "https://www.inaturalist.org/observations/24376711",
+   "licence": "CC0"
+  },
+  {
+   "animal": "monkey",
+   "photo": "https://www.inaturalist.org/observations/27611630",
+   "licence": "CC0"
+  },
+  {
+   "animal": "flamingo",
+   "photo": "https://www.inaturalist.org/observations/254621857",
+   "licence": "CC0"
+  },
+  {
+   "animal": "bear",
+   "photo": "https://www.inaturalist.org/observations/168716178",
+   "licence": "CC0"
+  },
+  {
+   "animal": "tiger",
+   "photo": "https://www.inaturalist.org/observations/368498398",
+   "licence": "CC0"
+  },
+  {
+   "animal": "frog",
+   "photo": "https://www.inaturalist.org/observations/197778665",
+   "licence": "CC0"
+  }
+ ],
+ "decors": "polyhaven.com (CC0) : lythwood_field, dry_field, meadow_2"
+}

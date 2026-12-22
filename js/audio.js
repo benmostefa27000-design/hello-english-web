@@ -41,11 +41,12 @@ const Voice = (() => {
     if (!map || lang !== 'en' || Store.settings().realVoices === false) return null;
     return map[audioKey(text)] || null;
   }
-  function playFile(src, id, rate) {
+  function playFile(src, id, rate, onStart) {
     try { if (player) player.pause(); } catch (e) {}
     player = new Audio(src);
     player.playbackRate = Math.max(0.7, Math.min(1.1, rate / 0.85));
     player.onended = player.onerror = () => window.__ttsDone(id);
+    const pl = player; if (onStart) pl.onplaying = () => { pl.onplaying = null; onStart((isFinite(pl.duration) ? pl.duration : 2) * 1000 / pl.playbackRate); };
     const p = player.play(); if (p && p.catch) p.catch(() => window.__ttsDone(id));
   }
 
@@ -57,7 +58,7 @@ const Voice = (() => {
       const id = 'a' + (++seq);
       return new Promise(res => {
         pending[id] = { res, t: setTimeout(() => window.__ttsDone(id), 8000) };
-        playFile(rec, id, (opts.rate || 1) * st.speed);
+        playFile(rec, id, (opts.rate || 1) * st.speed, opts.onStart);
       });
     }
     const rate = (opts.rate || 1) * (lang === 'en' ? st.speed : 1);
@@ -67,6 +68,7 @@ const Voice = (() => {
     const maxMs = 2500 + text.length * 130 / rate;
     return new Promise(res => {
       pending[id] = { res, t: setTimeout(() => window.__ttsDone(id), maxMs) };
+      if (opts.onStart) opts.onStart(300 + text.length * 62 / rate); // voix de synthèse : durée estimée
       try {
         if (NATIVE) {
           window.Android.speak(id, text, lang === 'en' ? (st.accent === 'us' ? 'en-US' : 'en-GB') : 'fr-FR', rate, pitch);

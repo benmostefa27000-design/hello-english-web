@@ -297,6 +297,20 @@ const THEMES = [
     { id: 'builder', en: 'builder', fr: 'maçon', e: '👷', a: 'a' },
     { id: 'vet', en: 'vet', fr: 'vétérinaire', e: '🐕‍🦺', a: 'a' },
   ]},
+  { id: 'bugs', fr: 'Les petites bêtes', en: 'Little bugs', icon: '🐞', bg: '#E8F5C8', tpl: "It's {a} {w}.", items: [
+    { id: 'ladybird', en: 'ladybird', fr: 'coccinelle', e: '🐞', a: 'a' },
+    { id: 'ant', en: 'ant', fr: 'fourmi', e: '🐜', a: 'an' },
+    { id: 'spider', en: 'spider', fr: 'araignée', e: '🕷️', a: 'a' },
+    { id: 'snail', en: 'snail', fr: 'escargot', e: '🐌', a: 'a' },
+    { id: 'worm', en: 'worm', fr: 'ver de terre', e: '🪱', a: 'a' },
+    { id: 'fly', en: 'fly', fr: 'mouche', e: '🪰', a: 'a' },
+    { id: 'caterpillar', en: 'caterpillar', fr: 'chenille', e: '🐛', a: 'a' },
+    { id: 'butterfly', en: 'butterfly', fr: 'papillon', e: '🦋', a: 'a' },
+    { id: 'bee', en: 'bee', fr: 'abeille', e: '🐝', a: 'a' },
+    { id: 'beetle', en: 'beetle', fr: 'scarabée', e: '🪲', a: 'a' },
+    { id: 'cricket', en: 'cricket', fr: 'grillon', e: '🦗', a: 'a' },
+    { id: 'mosquito', en: 'mosquito', fr: 'moustique', e: '🦟', a: 'a' },
+  ]},
   { id: 'abc', fr: "L'alphabet", en: 'ABC', icon: '🔤', bg: '#EDE4FF', tpl: "It's {w}.", items: [
     // [lettre, nom de la lettre, mot exemple, emoji, son de la lettre (phonics, écrit pour la voix)]
     ['A', 'ay', 'apple', '🍎', 'ah'], ['B', 'bee', 'ball', '⚽', 'buh'], ['C', 'see', 'cat', '🐱', 'kuh'], ['D', 'dee', 'dog', '🐶', 'duh'],
@@ -481,6 +495,18 @@ const STORIES = [
   ], quiz: [
     { en: 'What is the weather at the start?', fr: 'Quel temps fait-il au début ?', ok: 'weather:rainy', opts: ['weather:rainy', 'weather:snowy', 'weather:windy'] },
     { en: 'What flies at the end?', fr: "Qu'est-ce qui vole à la fin ?", ok: 'nature:butterfly', opts: ['nature:leaf', 'nature:butterfly', 'nature:flower'] },
+  ]},
+  { id: 'bugs', title: 'Pip and the Little Bugs', fr: 'Pip et les petites bêtes', cover: '🐞', theme: 'bugs', pages: [
+    { s: '🐦🌳', en: 'Pip is in the garden.', fr: 'Pip est dans le jardin.' },
+    { s: '🐞', en: 'Look! A ladybird. It is red and round.', fr: 'Regarde ! Une coccinelle. Elle est rouge et ronde.' },
+    { s: '🐜', en: 'An ant is very, very small.', fr: 'Une fourmi est très, très petite.' },
+    { s: '🐌', en: 'A snail goes slow, slow, slow.', fr: 'Un escargot avance doucement, doucement.' },
+    { s: '🕷️', en: 'A spider is on the web. Pip is not scared!', fr: "Une araignée est sur sa toile. Pip n'a pas peur !" },
+    { s: '🦋', en: 'A butterfly comes to Pip. Hello, butterfly!', fr: 'Un papillon vient voir Pip. Bonjour, papillon !' },
+    { s: '🐦💛', en: 'Pip loves the garden. Bye bye, little bugs!', fr: 'Pip aime le jardin. Au revoir, les petites bêtes !' },
+  ], quiz: [
+    { en: 'Which bug is red and round?', fr: 'Quelle petite bête est rouge et ronde ?', ok: 'bugs:ladybird', opts: ['bugs:ladybird', 'bugs:snail', 'bugs:spider'] },
+    { en: 'Which bug is slow?', fr: 'Quelle petite bête est lente ?', ok: 'bugs:snail', opts: ['bugs:ant', 'bugs:snail', 'bugs:butterfly'] },
   ]},
 ];
 
@@ -789,8 +815,8 @@ const LEVELS = [
     themes: ['food', 'fruit', 'clothes', 'toys', 'shapes', 'feelings'],
     can: ['Dire ce qu’il aime manger', 'Nommer ses vêtements', 'Parler de ses jouets et de l’école', 'Reconnaître les formes', 'Dire comment il se sent'] },
   { id: 3, name: 'Le monde autour de moi', cefr: 'Pré-A1 Starters', icon: '🌳', color: '#FFAA4D',
-    themes: ['house', 'transport', 'zoo', 'sea', 'nature', 'actions'],
-    can: ['Nommer les pièces et objets de la maison', 'Nommer les transports', 'Nommer des animaux du zoo et de la mer', 'Décrire la nature', 'Dire ce qu’il sait faire (I can…)'] },
+    themes: ['house', 'transport', 'zoo', 'sea', 'nature', 'actions', 'bugs'],
+    can: ['Nommer les pièces et objets de la maison', 'Nommer les transports', 'Nommer des animaux du zoo, de la mer et du jardin', 'Décrire la nature', 'Dire ce qu’il sait faire (I can…)'] },
   { id: 4, name: 'Vers la lecture', cefr: 'Starters → A1 Movers', icon: '🌟', color: '#C49BFF',
     themes: ['weather', 'jobs', 'abc'],
     can: ['Parler de la météo', 'Dire quel métier il aimerait faire', 'Reconnaître toutes les lettres et leurs sons', 'Lire de petits mots tout seul'] },
@@ -864,6 +890,97 @@ const SONGS = [
     { en: 'Close your eyes and go to sleep,', fr: 'Ferme les yeux et dors bien,', e: '😴' },
     { en: 'good night, Bloop, sleep tight!', fr: 'Bonne nuit, Bloop, dors bien !', e: '💤' },
   ]},
+  { id: 'bugs', title: 'Little Bugs', fr: 'Les petites bêtes', cover: '🐞', bpm: 96,
+    melody: [62, 64, 66, 64, 62, 67, 66, 62], lines: [
+    { en: 'Ladybird, ladybird, red and round,', fr: 'Coccinelle, coccinelle, rouge et ronde,', e: '🐞' },
+    { en: 'little ant on the ground,', fr: 'petite fourmi sur le sol,', e: '🐜' },
+    { en: 'slow, slow snail, off you go,', fr: 'escargot tout lent, en route,', e: '🐌' },
+    { en: 'butterfly, butterfly, high and low!', fr: 'papillon, papillon, en haut et en bas !', e: '🦋' },
+  ]},
+];
+
+/* Conversations à écouter : une image par phrase, puis des questions en images (pas besoin de savoir lire) */
+const TALKS = [
+  { id: 'breakfast', title: 'Breakfast time', fr: 'Le petit-déjeuner', icon: '🥐', bg: '#FFE7A8', cast: { a: ['Mia', '👧'], b: ['Mum', '👩‍🦰'] }, lines: [
+    { w: 'b', e: '🌅', en: 'Good morning, Mia!', fr: 'Bonjour, Mia !' },
+    { w: 'a', e: '😋', en: "Good morning, Mum! I'm hungry!", fr: "Bonjour, maman ! J'ai faim !" },
+    { w: 'b', e: '🥛🍞', en: 'Do you want milk and bread?', fr: 'Tu veux du lait et du pain ?' },
+    { w: 'a', e: '🍓', en: 'Yes, please! And a strawberry!', fr: "Oui, s'il te plaît ! Et une fraise !" },
+    { w: 'b', e: '🍽️', en: 'Here you are!', fr: 'Voilà !' },
+    { w: 'a', e: '😊', en: 'Thank you, Mum! Yummy!', fr: 'Merci, maman ! Miam !' },
+  ], quiz: [
+    { en: 'What does Mia drink?', fr: 'Que boit Mia ?', ok: '🥛', opts: ['🥛', '🧃', '☕'] },
+    { en: 'What fruit does Mia want?', fr: 'Quel fruit veut Mia ?', ok: '🍓', opts: ['🍓', '🍌', '🍎'] } ] },
+  { id: 'park', title: 'At the park', fr: 'Au parc', icon: '🛝', bg: '#D7F5D0', cast: { a: ['Mia', '👧'], b: ['Leo', '👦'] }, lines: [
+    { w: 'b', e: '👋', en: "Hi! I'm Leo. Do you want to play?", fr: 'Salut ! Je suis Leo. Tu veux jouer ?' },
+    { w: 'a', e: '😀', en: "Yes! I'm Mia. Let's play!", fr: 'Oui ! Je suis Mia. On joue !' },
+    { w: 'b', e: '⚽', en: 'Look! I have a red ball.', fr: "Regarde ! J'ai un ballon rouge." },
+    { w: 'a', e: '🦵', en: 'Kick the ball to me!', fr: 'Envoie-moi le ballon !' },
+    { w: 'b', e: '🌳', en: 'Oh no! The ball is in the tree!', fr: "Oh non ! Le ballon est dans l'arbre !" },
+    { w: 'a', e: '😂', en: 'Ha ha! Shake the tree!', fr: "Ha ha ! Secoue l'arbre !" },
+  ], quiz: [
+    { en: 'What does Leo have?', fr: "Qu'est-ce que Leo a ?", ok: '⚽', opts: ['⚽', '🧸', '🚲'] },
+    { en: 'Where is the ball?', fr: 'Où est le ballon ?', ok: '🌳', opts: ['🌳', '🏠', '🚗'] } ] },
+  { id: 'cat', title: 'Where is my cat?', fr: 'Où est mon chat ?', icon: '🐱', bg: '#FFD3E0', cast: { a: ['Leo', '👦'], b: ['Grandma', '👵'] }, lines: [
+    { w: 'a', e: '😢', en: 'Grandma, where is my cat?', fr: 'Mamie, où est mon chat ?' },
+    { w: 'b', e: '🛏️', en: 'Is he under the bed?', fr: 'Il est sous le lit ?' },
+    { w: 'a', e: '🙅', en: 'No, he is not.', fr: 'Non, il n’y est pas.' },
+    { w: 'b', e: '📦', en: 'Look in the box!', fr: 'Regarde dans la boîte !' },
+    { w: 'a', e: '🐱', en: 'Here he is! He is sleeping.', fr: 'Le voilà ! Il dort.' },
+    { w: 'b', e: '🤫', en: 'Shh! Good night, little cat.', fr: 'Chut ! Bonne nuit, petit chat.' },
+  ], quiz: [
+    { en: 'Who is lost?', fr: 'Qui est perdu ?', ok: '🐱', opts: ['🐱', '🐶', '🐰'] },
+    { en: 'Where is the cat?', fr: 'Où est le chat ?', ok: '📦', opts: ['📦', '🛏️', '🌳'] } ] },
+  { id: 'icecream', title: 'Ice cream, please!', fr: "Une glace, s'il te plaît !", icon: '🍦', bg: '#CDEBFF', cast: { a: ['Mia', '👧'], b: ['Tom', '👨‍🍳'] }, lines: [
+    { w: 'b', e: '👋', en: 'Hello! Can I help you?', fr: 'Bonjour ! Je peux vous aider ?' },
+    { w: 'a', e: '🍦', en: 'An ice cream, please!', fr: "Une glace, s'il vous plaît !" },
+    { w: 'b', e: '🍓🍫', en: 'Strawberry or chocolate?', fr: 'Fraise ou chocolat ?' },
+    { w: 'a', e: '🍫', en: 'Chocolate, please!', fr: "Chocolat, s'il vous plaît !" },
+    { w: 'b', e: '🪙', en: 'Two pounds, please.', fr: "Deux livres, s'il te plaît." },
+    { w: 'a', e: '😍', en: 'Thank you! I love it!', fr: "Merci ! J'adore !" },
+  ], quiz: [
+    { en: 'What does Mia want?', fr: 'Que veut Mia ?', ok: '🍦', opts: ['🍦', '🍕', '🎂'] },
+    { en: 'What flavour?', fr: 'Quel parfum ?', ok: '🍫', opts: ['🍫', '🍓', '🍋'] } ] },
+  { id: 'rain', title: "It's raining!", fr: 'Il pleut !', icon: '🌧️', bg: '#D9E2FF', cast: { a: ['Leo', '👦'], b: ['Dad', '👨'] }, lines: [
+    { w: 'a', e: '🏃', en: "Dad, let's go outside!", fr: 'Papa, on va dehors !' },
+    { w: 'b', e: '🌧️', en: "Look! It's raining.", fr: 'Regarde ! Il pleut.' },
+    { w: 'a', e: '☂️', en: 'I have my umbrella!', fr: "J'ai mon parapluie !" },
+    { w: 'b', e: '🧥', en: 'Put on your coat, please.', fr: "Mets ton manteau, s'il te plaît." },
+    { w: 'a', e: '💦', en: 'Splash! I love the rain!', fr: 'Splash ! J’adore la pluie !' },
+    { w: 'b', e: '🌈', en: 'Wow! Look at the rainbow!', fr: "Waouh ! Regarde l'arc-en-ciel !" },
+  ], quiz: [
+    { en: "What's the weather like?", fr: 'Quel temps fait-il ?', ok: '🌧️', opts: ['🌧️', '☀️', '❄️'] },
+    { en: 'What do they see?', fr: 'Que voient-ils ?', ok: '🌈', opts: ['🌈', '🌙', '⭐'] } ] },
+  { id: 'doctor', title: 'At the doctor', fr: 'Chez le docteur', icon: '🩺', bg: '#FFE0C2', cast: { a: ['Mia', '👧'], b: ['Doctor', '🧑‍⚕️'] }, lines: [
+    { w: 'b', e: '🩺', en: 'Hello, Mia! How are you?', fr: 'Bonjour, Mia ! Comment vas-tu ?' },
+    { w: 'a', e: '👂', en: 'My ear hurts.', fr: "J'ai mal à l'oreille." },
+    { w: 'b', e: '👀', en: 'Let me look. Oh, I see!', fr: 'Je regarde. Ah, je vois !' },
+    { w: 'a', e: '😟', en: 'Is it bad?', fr: 'Est-ce que c’est grave ?' },
+    { w: 'b', e: '🛌', en: 'No! Go to bed and rest.', fr: 'Non ! Va au lit et repose-toi.' },
+    { w: 'a', e: '😊', en: 'Thank you, Doctor!', fr: 'Merci, docteur !' },
+  ], quiz: [
+    { en: 'What hurts?', fr: 'Où a-t-elle mal ?', ok: '👂', opts: ['👂', '👃', '🦶'] },
+    { en: 'Where does Mia go?', fr: 'Où va Mia ?', ok: '🛏️', opts: ['🛏️', '🏫', '🏖️'] } ] },
+  { id: 'zoo', title: 'At the zoo', fr: 'Au zoo', icon: '🦁', bg: '#FFF1C9', cast: { a: ['Leo', '👦'], b: ['Mia', '👧'] }, lines: [
+    { w: 'a', e: '🦁', en: 'Look, Mia! A big lion!', fr: 'Regarde, Mia ! Un grand lion !' },
+    { w: 'b', e: '😱', en: 'Oh! He has big teeth!', fr: 'Oh ! Il a de grandes dents !' },
+    { w: 'a', e: '🐵🍌', en: 'The monkey is eating a banana.', fr: 'Le singe mange une banane.' },
+    { w: 'b', e: '🐘', en: 'And the elephant is drinking.', fr: "Et l'éléphant boit." },
+    { w: 'a', e: '❓', en: 'What is your favourite animal?', fr: 'Quel est ton animal préféré ?' },
+    { w: 'b', e: '🐘', en: 'I love the elephant!', fr: "J'adore l'éléphant !" },
+  ], quiz: [
+    { en: 'Who eats a banana?', fr: 'Qui mange une banane ?', ok: '🐵', opts: ['🐵', '🦁', '🐘'] },
+    { en: 'Which animal does Mia love?', fr: 'Quel animal Mia adore ?', ok: '🐘', opts: ['🐘', '🦁', '🐵'] } ] },
+  { id: 'bedtime', title: 'Bedtime', fr: "L'heure du lit", icon: '🌙', bg: '#EDE4FF', cast: { a: ['Mia', '👧'], b: ['Dad', '👨'] }, lines: [
+    { w: 'b', e: '🌙', en: "It's time for bed, Mia.", fr: "C'est l'heure d'aller au lit, Mia." },
+    { w: 'a', e: '📖', en: 'Can you read me a book?', fr: 'Tu peux me lire un livre ?' },
+    { w: 'b', e: '🪥', en: 'Yes! But first, brush your teeth.', fr: "Oui ! Mais d'abord, brosse-toi les dents." },
+    { w: 'a', e: '🧸', en: 'Finished! Where is my teddy?', fr: 'Fini ! Où est mon nounours ?' },
+    { w: 'b', e: '🛏️', en: 'He is in your bed.', fr: 'Il est dans ton lit.' },
+    { w: 'a', e: '😴', en: 'Good night, Dad. I love you!', fr: "Bonne nuit, papa. Je t'aime !" },
+  ], quiz: [
+    { en: 'What does Mia want?', fr: 'Que veut Mia ?', ok: '📖', opts: ['📖', '⚽', '🍦'] },
+    { en: 'Who is in the bed?', fr: 'Qui est dans le lit ?', ok: '🧸', opts: ['🧸', '🐱', '🦁'] } ] },
 ];
 
 const PRAISE = ['Great job!', 'Well done!', 'Super!', 'Excellent!', 'Fantastic!', 'Brilliant!', 'Yes! Good job!', 'Amazing!', "You're a superstar!"];

@@ -24,6 +24,7 @@ const SPECIAL = {
   house: k => ({ name: 'Où est-ce ?', icon: '🔎', steps: [{ type: 'listen', keys: k, n: 6, phrase: 'Where is the {w}?', fr: 'Trouve la bonne chose dans la maison.', en: 'Where is it?' }] }),
   transport: k => ({ name: 'Les bruits', icon: '📣', steps: [{ type: 'sounds', keys: k, n: 6 }] }),
   nature: k => ({ name: 'La balade', icon: '🥾', steps: [{ type: 'listen', keys: k, n: 6, phrase: 'Look! Can you see the {w}?', fr: 'Écoute et trouve-le dans la nature.', en: 'Can you see it?' }] }),
+  bugs: k => ({ name: 'La chasse aux bêtes', icon: '🔍', steps: [{ type: 'listen', keys: k, n: 6, phrase: 'Find the {w}!', fr: 'Trouve la bonne petite bête.', en: 'Find it!' }] }),
   actions: k => ({ name: 'Montre-moi !', icon: '🤸', steps: [{ type: 'listen', keys: k, n: 6, phrase: 'Show me: {w}!', fr: 'Écoute Bloop et trouve la bonne action.', en: 'Show me!' }, { type: 'move', n: 4 }] }),
   jobs: k => ({ name: 'Qui est-ce ?', icon: '🕵️', steps: [{ type: 'listen', keys: k, n: 6, phrase: 'Who is the {w}?', fr: 'Trouve le bon métier.', en: 'Who is it?' }] }),
 };

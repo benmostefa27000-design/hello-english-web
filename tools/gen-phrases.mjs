@@ -9,8 +9,8 @@ import crypto from 'node:crypto';
 const [dataFile, outDir, keyFile, flag] = process.argv.slice(2);
 const dry = flag === '--dry';
 const ctx = { window: {} }; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(dataFile, 'utf8') + ';Object.assign(this,{THEMES,STORIES,DIALOGUES,SONGS,MOVES,PRAISE,RETRY_EN});', ctx);
-const { THEMES, STORIES, DIALOGUES, SONGS, MOVES, PRAISE, RETRY_EN } = ctx;
+vm.runInContext(fs.readFileSync(dataFile, 'utf8') + ';Object.assign(this,{THEMES,STORIES,DIALOGUES,SONGS,MOVES,PRAISE,RETRY_EN,TALKS});', ctx);
+const { THEMES, STORIES, DIALOGUES, SONGS, MOVES, PRAISE, RETRY_EN, TALKS } = ctx;
 
 const phrases = new Map(); // texte → voix
 const add = (t, voice = 'en-GB-SoniaNeural') => { if (t && !/[{}]/.test(t) && !phrases.has(t)) phrases.set(t, voice); };
@@ -28,6 +28,15 @@ for (const s of STORIES) { s.pages.forEach(p => add(p.en)); s.quiz.forEach(q => 
 for (const d of DIALOGUES) for (const l of d.lines) {
   const v = l.who === 'pip' ? 'en-GB-MaisieNeural' : l.who === 'kid' ? 'en-GB-SoniaNeural' : 'en-GB-RyanNeural';
   if (l.choices) l.choices.forEach(c => add(c.en)); else add(l.en, v);
+}
+const TALK_VOICES = { Mia: 'en-GB-MaisieNeural', Leo: 'en-GB-OliverNeural', Mum: 'en-GB-LibbyNeural', Grandma: 'en-GB-HollieNeural', Dad: 'en-GB-RyanNeural', Tom: 'en-GB-ThomasNeural', Doctor: 'en-GB-SoniaNeural' };
+for (const t of TALKS) { t.lines.forEach(l => add(l.en, TALK_VOICES[t.cast[l.w][0]])); t.quiz.forEach(q => add(q.en)); }
+{ // jeux « vrais animaux »
+  const pl = n => n === 'sheep' ? n : n + 's', an = n => (/^[aeiou]/.test(n) ? 'an ' : 'a ') + n;
+  for (const n of ['cow','horse','sheep','pig','dog','duck','chicken','cat','rabbit','lion','elephant','giraffe','zebra','monkey','flamingo','bear','tiger','frog']) { add(n); [`Where is the ${n}?`, `Find the ${n}!`, `Catch the ${n}!`, `Where does the ${n} live?`, `Say: ${n}!`, `It's ${an(n)}!`].forEach(t => add(t)); }
+  for (const n of ['sheep','cow','zebra','elephant','chicken','horse','pig']) { add(`How many ${pl(n)}?`); ['Two','Three','Four','Five','Six','Seven'].forEach(k => add(`${k} ${pl(n)}!`)); }
+  for (const [n, f] of [['rabbit','a carrot'],['monkey','a banana'],['bear','a fish'],['horse','an apple'],['chicken','some corn'],['lion','some meat'],['cat','some milk'],['elephant','some watermelon']]) add(`The ${n} wants ${f}.`);
+  ['On the farm!', 'In the wild!', 'What animal is it?', 'Who is missing?', 'Yummy! Thank you!', 'No, thank you!', 'corn', 'meat'].forEach(t => add(t));
 }
 for (const s of SONGS) s.lines.forEach(l => add(l.en, 'en-GB-MaisieNeural'));
 MOVES.forEach(m => add(m.en)); PRAISE.forEach(p => add(p)); RETRY_EN.forEach(p => add(p));

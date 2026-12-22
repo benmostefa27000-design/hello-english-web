@@ -11,7 +11,9 @@ function prioritized(keys) {
 }
 // distracteurs : mêmes thèmes, différents du mot cible
 function options(target, pool, n) {
-  const others = shuffle(pool.filter(k => k !== target && ITEM[k].e !== ITEM[target].e));
+  // les mots sans emoji (couleurs, nombres, formes, lettres) ont e = undefined : on compare seulement les emojis réels
+  const e = ITEM[target].e;
+  const others = shuffle(pool.filter(k => k !== target && (!e || ITEM[k].e !== e)));
   if (others.length < n - 1) {
     const t = ITEM[target].theme;
     const extra = shuffle(Object.keys(ITEM).filter(k => k.startsWith(t + ':') && k !== target && !others.includes(k)));
